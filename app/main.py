@@ -1,7 +1,45 @@
-from fastapi import FastAPI
+import os
+
+import psycopg
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
+
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/health/db")
+def database_health():
+    database_url = os.getenv("DATABASE_URL")
+
+    if not database_url:
+        raise HTTPException(
+            status_code=503,
+            detail="Database not configured"
+        )
+
+    try:
+        with psycopg.connect(
+            database_url,
+            connect_timeout=5
+        ) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1")
+                result = cursor.fetchone()
+
+        if result == (1,):
+            return {"database": "connected"}
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database check failed"
+        )
+
+    except psycopg.Error:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
