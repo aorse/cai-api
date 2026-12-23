@@ -5,6 +5,8 @@ from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
 
+from app.upload_preview import router as upload_router
+app.include_router(upload_router)
 
 @app.get("/health")
 def health():
