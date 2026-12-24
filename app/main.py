@@ -20,6 +20,9 @@ app.include_router(import_router)
 from app.import_history import router as history_router
 app.include_router(history_router)
 
+from app.api.analytics import router as analytics_router
+app.include_router(analytics_router)
+
 # ---
 @app.get("/health")
 def health():
