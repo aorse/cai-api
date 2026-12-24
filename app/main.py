@@ -17,6 +17,9 @@ app.include_router(validation_router)
 from app.transactional_import import router as import_router
 app.include_router(import_router)
 
+from app.import_history import router as history_router
+app.include_router(history_router)
+
 # ---
 @app.get("/health")
 def health():
