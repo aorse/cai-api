@@ -26,6 +26,16 @@ class Transaction(Base):
 class ImportBatch(Base):
     __tablename__='import_batches'; __table_args__={'schema':'ingestion'}
     id=idcol(); tenant_id=tenantcol(); filename=Column(String(255),nullable=False); status=Column(String(30),nullable=False,default='UPLOADED')
+    dataset_type = Column(String(30), nullable=True)
+    content_sha256 = Column(String(64), nullable=True)
+    rows_received = Column(Integer, nullable=True)
+    rows_inserted = Column(Integer, nullable=True)
+    rows_skipped = Column(Integer, nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
 class MetricSnapshot(Base):
     __tablename__='metric_snapshots'; __table_args__={'schema':'analytics'}
     id=idcol(); tenant_id=tenantcol(); dataset_version=Column(Integer,nullable=False); metrics=Column(JSONB,nullable=False)
@@ -35,3 +45,4 @@ class Opportunity(Base):
 class Job(Base):
     __tablename__='jobs'; __table_args__={'schema':'operations'}
     id=idcol(); tenant_id=tenantcol(); kind=Column(String(50),nullable=False); status=Column(String(30),nullable=False,default='PENDING'); payload=Column(JSONB,nullable=False,default=dict)
+
