@@ -11,6 +11,10 @@ app.include_router(upload_router)
 from app.ai_mapping import router as mapping_router
 app.include_router(mapping_router)
 
+from app.data_validation import router as validation_router
+app.include_router(validation_router)
+
+# ---
 @app.get("/health")
 def health():
     return {"status": "ok"}
