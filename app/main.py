@@ -55,3 +55,48 @@ def database_health():
             status_code=503,
             detail="Database unavailable"
         )
+
+import os
+import psycopg
+from fastapi import HTTPException
+
+@app.get("/health/runtime-db")
+def runtime_database_health():
+    url = os.getenv("CAI_RUNTIME_DATABASE_URL")
+
+    if not url:
+        raise HTTPException(
+            status_code=503,
+            detail="Runtime database not configured"
+        )
+
+    try:
+        with psycopg.connect(
+            url,
+            connect_timeout=5
+        ) as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT
+                        current_user,
+                        current_database()
+                """)
+                role, database = cur.fetchone()
+
+        if role != "cai_runtime":
+            raise HTTPException(
+                status_code=503,
+                detail="Unexpected database role"
+            )
+
+        return {
+            "status": "connected",
+            "role": role,
+            "database": database
+        }
+
+    except psycopg.Error:
+        raise HTTPException(
+            status_code=503,
+            detail="Runtime database unavailable"
+        )
