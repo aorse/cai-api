@@ -56,6 +56,7 @@ def database_health():
             detail="Database unavailable"
         )
 
+# ---- temp ----
 import os
 import psycopg
 from fastapi import HTTPException
