@@ -14,6 +14,9 @@ app.include_router(mapping_router)
 from app.data_validation import router as validation_router
 app.include_router(validation_router)
 
+from app.transactional_import import router as import_router
+app.include_router(import_router)
+
 # ---
 @app.get("/health")
 def health():
