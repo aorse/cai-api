@@ -26,6 +26,9 @@ app.include_router(analytics_router)
 from app.api.rfm import router as rfm_router
 app.include_router(rfm_router)
 
+from app.api.snapshots import router as snapshots_router
+app.include_router(snapshots_router)
+
 # ---
 @app.get("/health")
 def health():
