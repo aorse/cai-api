@@ -23,6 +23,9 @@ app.include_router(history_router)
 from app.api.analytics import router as analytics_router
 app.include_router(analytics_router)
 
+from app.api.rfm import router as rfm_router
+app.include_router(rfm_router)
+
 # ---
 @app.get("/health")
 def health():
