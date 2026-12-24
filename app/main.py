@@ -8,6 +8,9 @@ app = FastAPI()
 from app.upload_preview import router as upload_router
 app.include_router(upload_router)
 
+from app.ai_mapping import router as mapping_router
+app.include_router(mapping_router)
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
